@@ -1,0 +1,497 @@
+<!doctype html>
+<!--
+  You have opened the source of THE EXTREMELY IMPORTANT BUTTON™.
+  This is, itself, an extremely important action. It has not been logged,
+  mostly because we don't know how. Proceed with the quiet pride of
+  someone who reads things they were never meant to read.
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>THE EXTREMELY IMPORTANT BUTTON™ — Extremely Important Technologies</title>
+<meta name="description" content="The single most important button ever engineered. Press it. Nothing will be explained." />
+<meta name="theme-color" content="#0b0d17" />
+<link rel="icon" id="favicon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%236c5ce7'/%3E%3Ccircle cx='50' cy='50' r='28' fill='%23ff5c8a'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-theme="dark">
+
+<div id="grain-overlay" aria-hidden="true"></div>
+
+<div id="print-message">
+  THIS PAGE CANNOT BE PRINTED. IT IS TOO IMPORTANT FOR PAPER.
+  <span>Please experience its importance on a screen, as intended by the Board.</span>
+</div>
+
+<!--
+  If you can see this, you have scrolled through raw HTML looking for secrets.
+  Correct instinct. Try the Konami code. Try typing "synergy". Try holding
+  the button. Try right-clicking it. Try dragging it. We're not going to
+  list all of them — that would defeat the purpose, and the Bureau of
+  Meaningless Metrics has a whole department for purpose-defeating.
+-->
+
+<div id="boot-overlay" class="boot-overlay" role="status" aria-label="Loading">
+  <div class="boot-inner">
+    <div class="boot-mark">
+      <svg viewBox="0 0 32 32" width="44" height="44"><circle cx="16" cy="16" r="15" fill="url(#gboot)"/><defs><linearGradient id="gboot" x1="0" y1="0" x2="32" y2="32"><stop offset="0" stop-color="#8b7bff"/><stop offset="1" stop-color="#ff5c8a"/></linearGradient></defs></svg>
+    </div>
+    <p class="boot-eyebrow">Extremely Important Technologies</p>
+    <p class="boot-title">Initializing Systems Of Great Importance</p>
+    <div class="boot-progress-track">
+      <div class="boot-progress-fill" id="boot-progress-fill"></div>
+    </div>
+    <ul class="boot-log" id="boot-log"></ul>
+    <button class="btn btn--primary boot-enter" id="boot-enter" hidden>Enter <span aria-hidden="true">→</span></button>
+    <button class="boot-skip" id="boot-skip" type="button">Skip Importance</button>
+  </div>
+</div>
+
+<div id="processing-overlay" class="overlay overlay--processing" aria-hidden="true" role="status">
+  <div class="processing-card glass">
+    <div class="spinner" id="processing-spinner" aria-hidden="true"></div>
+    <p class="processing-title" id="processing-title">Contacting Department of Button Affairs…</p>
+    <div class="progress-bar-track" id="progress-bar-track" hidden>
+      <div class="progress-bar-fill" id="progress-bar-fill"></div>
+    </div>
+    <ol class="approval-chain" id="approval-chain">
+      <li data-step="0"><span class="approval-dot"></span>Submitted</li>
+      <li data-step="1"><span class="approval-dot"></span>Reviewing</li>
+      <li data-step="2"><span class="approval-dot"></span>Escalating</li>
+      <li data-step="3"><span class="approval-dot"></span>Resolved</li>
+    </ol>
+    <ul class="processing-log" id="processing-log"></ul>
+  </div>
+</div>
+
+<div id="breakthrough-overlay" class="overlay overlay--breakthrough" aria-hidden="true" role="status">
+  <div class="breakthrough-burst" aria-hidden="true"></div>
+  <div class="breakthrough-rays" aria-hidden="true"></div>
+  <div class="breakthrough-card">
+    <p class="breakthrough-eyebrow">Unprecedented Organizational Event</p>
+    <h2 class="breakthrough-title">SYSTEM BREAKTHROUGH</h2>
+    <p class="breakthrough-body" id="breakthrough-body">Every metric the company tracks has simultaneously improved for no discernible reason.</p>
+    <button class="btn btn--primary" id="breakthrough-dismiss">Acknowledge Greatness</button>
+  </div>
+</div>
+
+<canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+<div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="false"></div>
+
+<div class="palette-backdrop" id="palette-backdrop" hidden>
+  <div class="palette glass" id="command-palette" role="dialog" aria-modal="true" aria-label="Command palette">
+    <div class="palette-input-row">
+      <svg class="icon" viewBox="0 0 24 24" width="18" height="18"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M20 20l-4.3-4.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <input type="text" id="palette-input" class="palette-input" placeholder="Type a command of great importance…" autocomplete="off" spellcheck="false" aria-label="Command" />
+      <kbd class="palette-esc">Esc</kbd>
+    </div>
+    <ul class="palette-list" id="palette-list" role="listbox"></ul>
+    <div class="palette-footer">
+      <span><kbd>↑</kbd><kbd>↓</kbd> Navigate</span>
+      <span><kbd>Enter</kbd> Execute</span>
+      <span><kbd>⌘K</kbd> Toggle</span>
+    </div>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand">
+      <span class="brand-mark" id="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="26" height="26"><circle cx="16" cy="16" r="15" fill="url(#g1)"/><defs><linearGradient id="g1" x1="0" y1="0" x2="32" y2="32"><stop offset="0" stop-color="#8b7bff"/><stop offset="1" stop-color="#ff5c8a"/></linearGradient></defs></svg>
+      </span>
+      <span class="brand-text">
+        <span class="brand-name">Extremely Important Technologies</span>
+        <span class="brand-tag">Makers of THE BUTTON™</span>
+      </span>
+    </div>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="#dashboard">Dashboard</a>
+      <a href="#activity">Activity Log</a>
+      <a href="#achievements">Achievements</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn palette-hint" id="palette-open" type="button" aria-label="Open command palette">
+        <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M7 9l2.5 2.5L7 14M12.5 14H17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button class="icon-btn" id="sound-toggle" type="button" aria-pressed="true" aria-label="Toggle sound">
+        <svg class="icon icon-sound-on" viewBox="0 0 24 24"><path d="M4 9v6h4l5 5V4L8 9H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M19 6a9 9 0 0 1 0 12" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>
+        <svg class="icon icon-sound-off" viewBox="0 0 24 24" hidden><path d="M4 9v6h4l5 5V4L8 9H4z" fill="currentColor"/><path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle light and dark mode">
+        <svg class="icon icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 2.5v2.4M12 19.1v2.4M21.5 12h-2.4M4.9 12H2.5M18.4 5.6l-1.7 1.7M7.3 16.7l-1.7 1.7M18.4 18.4l-1.7-1.7M7.3 7.3 5.6 5.6"/></g></svg>
+        <svg class="icon icon-moon" viewBox="0 0 24 24" hidden><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z" fill="currentColor"/></svg>
+      </button>
+      <button class="icon-btn" id="settings-open" type="button" aria-label="Open settings" aria-haspopup="dialog">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M19.4 13a7.4 7.4 0 0 0 .06-1l1.86-1.45a.6.6 0 0 0 .14-.77l-1.76-3.05a.6.6 0 0 0-.73-.26l-2.2.88a7.6 7.6 0 0 0-1.73-1l-.33-2.34a.6.6 0 0 0-.6-.51h-3.52a.6.6 0 0 0-.6.51l-.33 2.34a7.6 7.6 0 0 0-1.73 1l-2.2-.88a.6.6 0 0 0-.73.26L2.54 9.78a.6.6 0 0 0 .14.77L4.54 12a7.4 7.4 0 0 0 0 2l-1.86 1.45a.6.6 0 0 0-.14.77l1.76 3.05a.6.6 0 0 0 .73.26l2.2-.88a7.6 7.6 0 0 0 1.73 1l.33 2.34a.6.6 0 0 0 .6.51h3.52a.6.6 0 0 0 .6-.51l.33-2.34a7.6 7.6 0 0 0 1.73-1l2.2.88a.6.6 0 0 0 .73-.26l1.76-3.05a.6.6 0 0 0-.14-.77z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track" id="ticker-track"></div>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <p class="eyebrow">Board-Approved · Fully Compliant · Purpose Unclear</p>
+    <h1 class="hero-title">THE EXTREMELY IMPORTANT BUTTON<span class="tm">™</span></h1>
+    <p class="hero-subtitle" id="hero-subtitle">Its function is classified. Its importance is not in question. Press with confidence.</p>
+
+    <div class="button-stage">
+      <div class="button-glow" aria-hidden="true"></div>
+      <div class="idle-hint" id="idle-hint" hidden><span id="idle-hint-text"></span></div>
+      <div class="button-tilt-wrap" id="button-tilt-wrap">
+        <svg class="charge-ring" id="charge-ring" viewBox="0 0 240 240" aria-hidden="true">
+          <circle cx="120" cy="120" r="114" />
+        </svg>
+        <button id="the-button" class="the-button" type="button" aria-describedby="button-status">
+          <span class="the-button-inner">
+            <span class="the-button-label">PRESS</span>
+            <span class="the-button-sub">Authorized Personnel Encouraged</span>
+          </span>
+          <span class="ripple-layer" aria-hidden="true"></span>
+        </button>
+      </div>
+      <p id="button-status" class="button-status" role="status" aria-live="polite">Awaiting your extremely important decision.</p>
+    </div>
+
+    <div class="counter-row">
+      <div class="counter-chip">
+        <span class="counter-value" id="session-clicks">0</span>
+        <span class="counter-label">Presses This Session</span>
+      </div>
+      <div class="counter-chip counter-chip--accent">
+        <span class="counter-value" id="lifetime-clicks">0</span>
+        <span class="counter-label">Lifetime Presses</span>
+      </div>
+      <div class="counter-chip">
+        <span class="counter-value" id="cpm-value">0</span>
+        <span class="counter-label">Presses / Minute</span>
+      </div>
+    </div>
+
+    <div class="hero-cta-row">
+      <button class="btn btn--ghost" id="share-open" type="button">Share Your Performance</button>
+      <button class="btn btn--ghost" id="palette-open-2" type="button">Open Command Palette <kbd>⌘K</kbd></button>
+    </div>
+  </section>
+
+  <section class="stats-section">
+    <div class="section-inner">
+      <div class="stats-grid" id="stats-grid">
+        <div class="stat-card glass">
+          <span class="stat-label">Session Duration</span>
+          <span class="stat-value" id="stat-session-duration">0:00</span>
+        </div>
+        <div class="stat-card glass">
+          <span class="stat-label">Achievements Unlocked</span>
+          <span class="stat-value" id="stat-achievements">0 / <span id="stat-achievements-total">0</span></span>
+        </div>
+        <div class="stat-card glass">
+          <span class="stat-label">Prestige Score</span>
+          <span class="stat-value" id="stat-prestige">0</span>
+        </div>
+        <div class="stat-card glass">
+          <span class="stat-label">System Breakthroughs</span>
+          <span class="stat-value" id="stat-breakthroughs">0</span>
+        </div>
+        <div class="stat-card glass">
+          <span class="stat-label">Member Since</span>
+          <span class="stat-value" id="stat-member-since">Today</span>
+        </div>
+        <div class="stat-card glass">
+          <span class="stat-label">Days Visited</span>
+          <span class="stat-value" id="stat-days-visited">1</span>
+        </div>
+        <div class="stat-card glass">
+          <span class="stat-label">Longest Session</span>
+          <span class="stat-value" id="stat-longest-session">0</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dashboard-section section-reveal" id="dashboard">
+    <div class="section-inner">
+      <div class="section-heading">
+        <span class="section-number">01</span>
+        <h2>Executive Performance Dashboard</h2>
+        <p>Live figures, reviewed by nobody, trusted by all.</p>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card glass">
+          <div class="kpi-top">
+            <span class="kpi-label">Global Synergy Index</span>
+            <span class="kpi-trend kpi-trend--up" id="kpi-synergy-trend">▲ 0.0%</span>
+          </div>
+          <span class="kpi-value" id="kpi-synergy">0.00</span>
+          <canvas class="kpi-spark" id="spark-synergy" height="36"></canvas>
+        </div>
+        <div class="kpi-card glass">
+          <div class="kpi-top">
+            <span class="kpi-label">Stakeholder Happiness</span>
+            <span class="kpi-trend kpi-trend--up" id="kpi-happiness-trend">▲ 0.0%</span>
+          </div>
+          <span class="kpi-value" id="kpi-happiness"><span id="kpi-happiness-num">0</span><span class="kpi-unit">%</span></span>
+          <canvas class="kpi-spark" id="spark-happiness" height="36"></canvas>
+        </div>
+        <div class="kpi-card glass">
+          <div class="kpi-top">
+            <span class="kpi-label">Quarterly Momentum</span>
+            <span class="kpi-trend kpi-trend--up" id="kpi-momentum-trend">▲ 0.0%</span>
+          </div>
+          <span class="kpi-value" id="kpi-momentum">0</span>
+          <canvas class="kpi-spark" id="spark-momentum" height="36"></canvas>
+        </div>
+        <div class="kpi-card glass">
+          <div class="kpi-top">
+            <span class="kpi-label">Efficiency Rating</span>
+            <span class="kpi-trend" id="kpi-efficiency-trend">— 0.0%</span>
+          </div>
+          <span class="kpi-value" id="kpi-efficiency">A+</span>
+          <canvas class="kpi-spark" id="spark-efficiency" height="36"></canvas>
+        </div>
+      </div>
+
+      <div class="chart-grid">
+        <div class="chart-card glass">
+          <div class="chart-card-head">
+            <h3>Press Velocity</h3>
+            <span class="chart-sub">Last 20 presses</span>
+          </div>
+          <canvas id="chart-velocity" height="180"></canvas>
+        </div>
+        <div class="chart-card glass">
+          <div class="chart-card-head">
+            <h3>Departmental Routing</h3>
+            <span class="chart-sub">Where your presses are escalated</span>
+          </div>
+          <canvas id="chart-departments" height="180"></canvas>
+        </div>
+      </div>
+
+      <div class="chart-grid chart-grid--wide">
+        <div class="chart-card glass live-feed-card">
+          <div class="chart-card-head">
+            <h3><span class="live-dot" aria-hidden="true"></span>Live Global Activity</h3>
+            <span class="chart-sub" id="live-viewers">— stakeholders watching</span>
+          </div>
+          <ul class="live-feed" id="live-feed"></ul>
+        </div>
+        <div class="chart-card glass quote-card">
+          <div class="chart-card-head">
+            <h3>Executive Insight</h3>
+            <span class="chart-sub">Refreshed continuously, understood rarely</span>
+          </div>
+          <blockquote class="exec-quote" id="exec-quote">
+            <p id="exec-quote-text">"We don't know what the button does either. That's what makes it exciting."</p>
+            <cite id="exec-quote-cite">— Linda Ferngrove, Chief Button Officer</cite>
+          </blockquote>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="activity-section section-reveal" id="activity">
+    <div class="section-inner">
+      <div class="section-heading section-heading--row">
+        <div>
+          <span class="section-number">02</span>
+          <h2>Activity Log</h2>
+          <p>An auditable record of extremely important events.</p>
+        </div>
+        <button class="btn btn--ghost btn--small" id="clear-log">Clear Log</button>
+      </div>
+      <div class="activity-log-card glass">
+        <ul id="activity-log" class="activity-log"></ul>
+        <div class="activity-empty" id="activity-empty">
+          <svg viewBox="0 0 64 64" width="46" height="46" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 6"/><path d="M22 34l7 7 14-16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <p id="activity-empty-text">No activity yet. Press the button to generate history.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="achievements-section section-reveal" id="achievements">
+    <div class="section-inner">
+      <div class="section-heading section-heading--row">
+        <div>
+          <span class="section-number">03</span>
+          <h2>Achievements</h2>
+          <p>Meaningless recognition for meaningless milestones.</p>
+        </div>
+        <div class="rarity-legend">
+          <span class="rarity-pip rarity-pip--common"></span>Common
+          <span class="rarity-pip rarity-pip--rare"></span>Rare
+          <span class="rarity-pip rarity-pip--epic"></span>Epic
+          <span class="rarity-pip rarity-pip--legendary"></span>Legendary
+        </div>
+      </div>
+      <div class="achievements-grid" id="achievements-grid"></div>
+    </div>
+  </section>
+</main>
+
+<div class="mobile-bar" id="mobile-bar">
+  <button class="mobile-bar-btn" id="mobile-bar-btn" type="button" aria-label="Press the button">
+    <span id="mobile-bar-count">0</span>
+  </button>
+  <span class="mobile-bar-label">presses — tap to add one</span>
+</div>
+
+<footer class="site-footer">
+  <div class="section-inner footer-inner">
+    <p id="footer-copyright">© 2026 Extremely Important Technologies. All decisions are final.</p>
+    <p class="footer-sub">THE EXTREMELY IMPORTANT BUTTON™ is a registered pursuit of Extremely Important Technologies. No purchase necessary. Importance not guaranteed.</p>
+  </div>
+</footer>
+
+<div class="modal-backdrop" id="settings-backdrop" hidden>
+  <div class="modal glass" id="settings-modal" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <div class="modal-grabber" aria-hidden="true"></div>
+    <div class="modal-head">
+      <h2 id="settings-title">Settings</h2>
+      <button class="icon-btn" id="settings-close" type="button" aria-label="Close settings">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <p class="modal-lede">Entirely unnecessary, exactly as intended.</p>
+
+    <div class="setting-row">
+      <div>
+        <span class="setting-title">Appearance</span>
+        <span class="setting-desc">Choose how importance is displayed</span>
+      </div>
+      <div class="segmented" id="theme-segmented" role="radiogroup" aria-label="Theme">
+        <button type="button" data-theme-choice="light" role="radio">Light</button>
+        <button type="button" data-theme-choice="dark" role="radio">Dark</button>
+        <button type="button" data-theme-choice="system" role="radio">System</button>
+      </div>
+    </div>
+
+    <div class="setting-row">
+      <div>
+        <span class="setting-title">Sound Effects</span>
+        <span class="setting-desc">Auditory confirmation of importance</span>
+      </div>
+      <button class="switch" id="setting-sound" role="switch" aria-checked="true" type="button"><span class="switch-knob"></span></button>
+    </div>
+
+    <div class="setting-row">
+      <div>
+        <span class="setting-title">Haptic Feedback</span>
+        <span class="setting-desc">Physical confirmation, where supported</span>
+      </div>
+      <button class="switch" id="setting-haptics" role="switch" aria-checked="true" type="button"><span class="switch-knob"></span></button>
+    </div>
+
+    <div class="setting-row">
+      <div>
+        <span class="setting-title">Reduce Motion</span>
+        <span class="setting-desc">Fewer animations, same importance</span>
+      </div>
+      <button class="switch" id="setting-motion" role="switch" aria-checked="false" type="button"><span class="switch-knob"></span></button>
+    </div>
+
+    <div class="setting-row setting-row--column">
+      <div>
+        <span class="setting-title">Corporate Jargon Intensity</span>
+        <span class="setting-desc">How much synergy you can tolerate</span>
+      </div>
+      <input type="range" id="setting-jargon" min="1" max="3" step="1" value="2" class="slider" aria-label="Corporate jargon intensity" />
+      <div class="slider-labels"><span>Mild</span><span>Standard</span><span>Unbearable</span></div>
+    </div>
+
+    <div class="modal-divider"></div>
+
+    <div class="setting-row">
+      <div>
+        <span class="setting-title">Export Your Data</span>
+        <span class="setting-desc">Download a full record of your importance</span>
+      </div>
+      <button class="btn btn--ghost btn--small" id="export-data">Export JSON</button>
+    </div>
+
+    <div class="setting-row setting-row--danger">
+      <div>
+        <span class="setting-title">Reset All Statistics</span>
+        <span class="setting-desc">Erase your legacy. Cannot be undone.</span>
+      </div>
+      <button class="btn btn--danger btn--small" id="reset-data">Reset</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="share-backdrop" hidden>
+  <div class="modal modal--share glass" id="share-modal" role="dialog" aria-modal="true" aria-labelledby="share-title">
+    <div class="modal-grabber" aria-hidden="true"></div>
+    <div class="modal-head">
+      <h2 id="share-title">Share Your Performance</h2>
+      <button class="icon-btn" id="share-close" type="button" aria-label="Close share dialog">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <p class="modal-lede">A professionally formatted summary of your contributions.</p>
+    <div class="share-card-wrap">
+      <canvas id="share-canvas" width="600" height="360"></canvas>
+    </div>
+    <div class="share-actions">
+      <button class="btn btn--primary" id="share-download">Download Card</button>
+      <button class="btn btn--ghost" id="share-copy">Copy Summary</button>
+      <button class="btn btn--ghost" id="share-native" hidden>Share…</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="about-backdrop" hidden>
+  <div class="modal glass" id="about-modal" role="dialog" aria-modal="true" aria-labelledby="about-title">
+    <div class="modal-grabber" aria-hidden="true"></div>
+    <div class="modal-head">
+      <h2 id="about-title">About This Button</h2>
+      <button class="icon-btn" id="about-close" type="button" aria-label="Close">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <p class="modal-lede">Mission Statement, Fiscal Year 2026</p>
+    <p class="about-body">Extremely Important Technologies exists to press forward — metaphorically, and now, literally. THE EXTREMELY IMPORTANT BUTTON™ was conceived in a boardroom, refined in a taskforce, and approved by a committee that has since been dissolved. Its function remains classified at the request of stakeholders who could not agree on what the function was.</p>
+    <p class="about-body">What we can confirm: every press is real. Every statistic is generated. Every department mentioned may or may not exist. Your dedication has been noted, filed, and will not be reviewed.</p>
+    <p class="about-signoff">— The Board, probably</p>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="shortcuts-backdrop" hidden>
+  <div class="modal glass" id="shortcuts-modal" role="dialog" aria-modal="true" aria-labelledby="shortcuts-title">
+    <div class="modal-grabber" aria-hidden="true"></div>
+    <div class="modal-head">
+      <h2 id="shortcuts-title">Keyboard Shortcuts</h2>
+      <button class="icon-btn" id="shortcuts-close" type="button" aria-label="Close">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <p class="modal-lede">For power users of an entirely powerless button.</p>
+    <ul class="shortcut-list">
+      <li><span>Press the button</span><span class="shortcut-keys"><kbd>Space</kbd> or <kbd>Enter</kbd></span></li>
+      <li><span>Open command palette</span><span class="shortcut-keys"><kbd>⌘</kbd><kbd>K</kbd></span></li>
+      <li><span>This menu</span><span class="shortcut-keys"><kbd>?</kbd></span></li>
+      <li><span>Close any overlay</span><span class="shortcut-keys"><kbd>Esc</kbd></span></li>
+      <li><span>A hidden protocol</span><span class="shortcut-keys"><kbd>↑↑↓↓←→←→BA</kbd></span></li>
+      <li><span>Corporate buzzwords</span><span class="shortcut-keys">just type them</span></li>
+    </ul>
+  </div>
+</div>
+
+<div class="achievement-toast" id="achievement-toast" hidden>
+  <div class="achievement-toast-icon" id="achievement-toast-icon">🏆</div>
+  <div>
+    <p class="achievement-toast-eyebrow" id="achievement-toast-eyebrow">Achievement Unlocked</p>
+    <p class="achievement-toast-title" id="achievement-toast-title">—</p>
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
